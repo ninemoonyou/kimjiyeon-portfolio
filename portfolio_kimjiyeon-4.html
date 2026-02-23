@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김지연 포트폴리오</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fafaf8;
+    --bg2: #f3f1ed;
+    --black: #111110;
+    --dark: #2a2a28;
+    --muted: #8a8880;
+    --gold: #9a7a4a;
+    --gold-light: #c4a06a;
+    --accent: #8a4a3a;
+    --border: #e0ddd8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 50px 90px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .hero-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .contact-bar { text-align: right; line-height: 2.2; }
+
+  .hero-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 36px;
+    padding: 80px 0 60px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 11vw, 150px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+
+  .hero-name em { font-style: italic; color: var(--gold); }
+
+  .hero-name .name-en {
+    display: block;
+    font-size: 0.32em;
+    font-weight: 300;
+    color: var(--muted);
+    font-style: normal;
+    letter-spacing: 0.25em;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.9;
+    border-left: 2px solid var(--gold-light);
+    padding-left: 20px;
+  }
+
+  .hero-stats { display: flex; gap: 64px; padding-top: 24px; align-items: flex-end; }
+  .stat { display: flex; flex-direction: column; gap: 6px; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 2px 24px rgba(154,122,74,0.15);
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--dark);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint { display: flex; align-items: center; gap: 12px; }
+
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { width: 40px; opacity: 1; }
+    50% { width: 16px; opacity: 0.3; }
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    overflow: hidden;
+    padding: 18px 0;
+    background: var(--black);
+  }
+
+  .ticker-inner {
+    display: flex;
+    animation: ticker 35s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #888;
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+
+  .ticker-item span { color: var(--gold-light); }
+
+  /* SECTIONS */
+  section { padding: 90px; border-bottom: 1px solid var(--border); }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 60px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1.1;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* CAREER */
+  .career-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    padding: 36px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .career-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .career-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .career-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .career-duties { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .career-duties li {
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .career-duties li::before { content: '—'; position: absolute; left: 0; color: var(--gold-light); }
+
+  /* CATEGORY LABEL */
+  .cat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    margin-top: 48px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-label:first-of-type { margin-top: 0; }
+
+  /* PROJECT CARDS */
+  .project-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .project-card {
+    border: 1px solid var(--border);
+    padding: 24px 26px;
+    background: var(--bg);
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .project-card:hover {
+    background: var(--bg2);
+    border-color: #ccc8c0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  .project-card:hover::after { width: 100%; }
+
+  .pc-artist {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .pc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .pc-detail { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .pc-detail strong { color: var(--dark); font-weight: 400; }
+
+  /* ALBUMS */
+  .albums-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+  }
+
+  .album-item {
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    transition: all 0.25s;
+  }
+
+  .album-item:hover {
+    background: var(--bg2);
+    border-color: #ccc8c0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  }
+
+  .album-artist {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .album-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .album-tracks { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  .album-role-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    border: 1px solid rgba(138,74,58,0.35);
+    padding: 3px 8px;
+    text-transform: uppercase;
+  }
+
+  /* CREDENTIALS */
+  .creds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+
+  .cred-block h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cred-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+
+  .cred-row:last-child { border-bottom: none; }
+  .cred-name { font-size: 14px; color: var(--dark); }
+  .cred-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .cred-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(154,122,74,0.1);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 52px 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--black);
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: #f5f2ee;
+  }
+
+  .footer-contact {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #666;
+    line-height: 2.2;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-contact a { color: var(--gold-light); text-decoration: none; }
+
+  /* FADE IN */
+  .fi { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fi.on { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .hero, section, footer { padding: 50px 28px; }
+    .career-item { grid-template-columns: 1fr; gap: 14px; }
+    .creds-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { flex-wrap: wrap; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <nav class="hero-nav">
+    <span>Kim Ji Yeon · Portfolio</span>
+    <div class="contact-bar">
+      <div>yeriiun@naver.com</div>
+      <div>010-9716-4867</div>
+      <div>서울 강남구 압구정로151</div>
+    </div>
+  </nav>
+
+  <div class="hero-center">
+    <div class="hero-eyebrow">Portfolio · 2025</div>
+    <h1 class="hero-name">
+      김<em>지</em>연
+      <span class="name-en">Kim &nbsp; Ji &nbsp; Yeon</span>
+    </h1>
+    <p class="hero-desc">
+      HYBE 사운드랩을 비롯해 국내외 주요 엔터테인먼트 현장에서<br>
+      쌓아온 8년간의 경력을 담은 포트폴리오입니다.<br>
+      아시아·북미·남미를 무대로 다양한 글로벌 프로젝트에 참여했습니다.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">8+</span>
+        <span class="stat-label">Years</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">20+</span>
+        <span class="stat-label">Cities Worldwide</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">30+</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Interpreter Certs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+    <span>Live Concert · Album Production · Interpretation</span>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span>·&nbsp;</span>BTS World Tour &lt;Love Yourself&gt;</span>
+    <span class="ticker-item"><span>·&nbsp;</span>TAEMIN World Tour &lt;Ephemeral Gaze&gt;</span>
+    <span class="ticker-item"><span>·&nbsp;</span>BAEKHYUN World Tour &lt;Reverie&gt;</span>
+    <span class="ticker-item"><span>·&nbsp;</span>BTS Saturday Night Live Show · New York</span>
+    <span class="ticker-item"><span>·&nbsp;</span>TXT &amp; ENHYPEN Album Recording</span>
+    <span class="ticker-item"><span>·&nbsp;</span>APPLE TV &lt;Kpopped&gt;</span>
+    <span class="ticker-item"><span>·&nbsp;</span>BTS World Tour &lt;Love Yourself&gt;</span>
+    <span class="ticker-item"><span>·&nbsp;</span>TAEMIN World Tour &lt;Ephemeral Gaze&gt;</span>
+    <span class="ticker-item"><span>·&nbsp;</span>BAEKHYUN World Tour &lt;Reverie&gt;</span>
+    <span class="ticker-item"><span>·&nbsp;</span>BTS Saturday Night Live Show · New York</span>
+    <span class="ticker-item"><span>·&nbsp;</span>TXT &amp; ENHYPEN Album Recording</span>
+    <span class="ticker-item"><span>·&nbsp;</span>APPLE TV &lt;Kpopped&gt;</span>
+  </div>
+</div>
+
+<!-- 01 CAREER -->
+<section>
+  <div class="section-header fi">
+    <span class="section-num">01</span>
+    <h2 class="section-title">경력 <em>Career</em></h2>
+  </div>
+
+  <div class="career-item fi">
+    <div>
+      <div class="career-company">M.any.P</div>
+      <div class="career-period">2024.07 — 2025.07</div>
+      <div class="career-role">Production</div>
+    </div>
+    <ul class="career-duties">
+      <li>해외 투어, 콘서트, 쇼케이스 음원 오퍼레이터</li>
+      <li>공연 음향 밸런스 정리</li>
+      <li>콘서트 음원 정리 및 타임코드 제작</li>
+    </ul>
+  </div>
+
+  <div class="career-item fi">
+    <div>
+      <div class="career-company">HYBE</div>
+      <div class="career-period">2018.08 — 2021.04</div>
+      <div class="career-role">Sound Lab</div>
+    </div>
+    <ul class="career-duties">
+      <li>아티스트 음원 녹음, 보컬 튠, 라이브 믹스</li>
+      <li>해외 투어 음원 오퍼레이터 (아시아, 북미, 남미)</li>
+      <li>DVD 편집, 방송 및 라이브 음원 편집</li>
+    </ul>
+  </div>
+
+  <div class="career-item fi">
+    <div>
+      <div class="career-company">MPMG</div>
+      <div class="career-period">2016.02 — 2017.11</div>
+      <div class="career-role">Studio</div>
+    </div>
+    <ul class="career-duties">
+      <li>아티스트 음원 녹음, 보컬 튠, 오디오 편집</li>
+      <li>라이브 밴드 공연 음향 운영</li>
+      <li>소속사 출연 라디오, 방송 녹음 및 편집</li>
+    </ul>
+  </div>
+
+  <div class="career-item fi">
+    <div>
+      <div class="career-company">차차영어학원</div>
+      <div class="career-period">2023.12 — 2024.07</div>
+      <div class="career-role">English Instructor</div>
+    </div>
+    <ul class="career-duties">
+      <li>초등 영어 수업 (파닉스, 원서, 문법)</li>
+      <li>학부모 상담 및 커뮤니케이션</li>
+      <li>학원 시험 문제 출제 및 성적표 작성</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 LIVE CONCERTS -->
+<section>
+  <div class="section-header fi">
+    <span class="section-num">02</span>
+    <h2 class="section-title">라이브 콘서트 <em>운영</em></h2>
+  </div>
+
+  <div class="cat-label">World Tours</div>
+  <div class="project-cards">
+    <div class="project-card fi">
+      <div class="pc-artist">BTS</div>
+      <div class="pc-name">World Tour &lt;Love Yourself&gt;</div>
+      <div class="pc-detail"><strong>참여 도시:</strong> 대만, 싱가포르, 홍콩, 나고야, 후쿠오카, 서울</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">BTS</div>
+      <div class="pc-name">'Saturday Night Live Show' in New York</div>
+      <div class="pc-detail"><strong>참여 도시:</strong> New York, USA</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">TAEMIN</div>
+      <div class="pc-name">World Tour &lt;Ephemeral Gaze&gt;</div>
+      <div class="pc-detail"><strong>참여 도시:</strong> 인천, 쿠알라룸푸르, 대만, 도쿄, 방콕, 홍콩, 후쿠오카, 자카르타, 싱가포르, 마닐라, 마카오</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">TAEMIN</div>
+      <div class="pc-name">&lt;Ephemeral Gaze Finale&gt;</div>
+      <div class="pc-detail"><strong>참여 도시:</strong> 도쿄, 고베, 서울</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">BAEKHYUN</div>
+      <div class="pc-name">World Tour &lt;Reverie&gt;</div>
+      <div class="pc-detail"><strong>참여 도시:</strong> 서울, 브라질, 칠레, 멕시코, 미국</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">THE BOYZ</div>
+      <div class="pc-name">Fancon &lt;The BLand&gt;</div>
+      <div class="pc-detail"><strong>참여 도시:</strong> 서울, 일본</div>
+    </div>
+  </div>
+
+  <div class="cat-label">Showcases &amp; Fancons</div>
+  <div class="project-cards">
+    <div class="project-card fi">
+      <div class="pc-artist">Tomorrow X Together</div>
+      <div class="pc-name">Debut Showcase &lt;STAR&gt;</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">ENHYPEN</div>
+      <div class="pc-name">Debut Showcase &lt;Border : Day One&gt;</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">ZICO</div>
+      <div class="pc-name">힙합플레이야 페스티벌</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">YOON SANHA</div>
+      <div class="pc-name">Fancon &lt;Dust Till Dawn&gt;</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">KEP1ER</div>
+      <div class="pc-name">Fancon &lt;Beyond the Star&gt;</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">APPLE TV</div>
+      <div class="pc-name">&lt;Kpopped&gt;</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">ONE OR EIGHT</div>
+      <div class="pc-name">Showcase</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LIVE MIX -->
+<section>
+  <div class="section-header fi">
+    <span class="section-num">03</span>
+    <h2 class="section-title">라이브 공연 &amp; 방송 <em>음원 믹싱</em></h2>
+  </div>
+
+  <div class="cat-label">BTS — Live &amp; Broadcast</div>
+  <div class="project-cards">
+    <div class="project-card fi">
+      <div class="pc-artist">BTS</div>
+      <div class="pc-name">World Tour &lt;Love Yourself&gt; Seoul Final</div>
+      <div class="pc-detail">Anpanman Intro 공연용 음원 믹스</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">BTS · Radio.com 2020</div>
+      <div class="pc-name">Dynamite 라이브 음원 믹스</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">BTS · Fuji TV 2020</div>
+      <div class="pc-name">Your Eyes Tell 라이브 음원 믹스</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">BTS · Good Morning America 2020</div>
+      <div class="pc-name">Life Goes On 라이브 음원 믹스</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">BTS · Sukkiri 2020</div>
+      <div class="pc-name">Stay Gold 라이브 음원 믹스</div>
+    </div>
+  </div>
+
+  <div class="cat-label">Tomorrow X Together — Live Mix</div>
+  <div class="project-cards">
+    <div class="project-card fi">
+      <div class="pc-artist">TXT · 멤버 수빈 티저</div>
+      <div class="pc-name">Angel Or Devil 음원 믹스</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">TXT · Japan Countdown 2020</div>
+      <div class="pc-name">Drama 라이브 음원 믹스</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">TXT · Ellen Show 2020</div>
+      <div class="pc-name">Magic 라이브 음원 믹스</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">TXT · Buzz Rythm, Sukkiri, Sibuya Note 2020</div>
+      <div class="pc-name">5時53分の空で見つけた君と僕 Japan Ver</div>
+    </div>
+    <div class="project-card fi">
+      <div class="pc-artist">ENHYPEN</div>
+      <div class="pc-name">Fan Meeting DVD</div>
+      <div class="pc-detail">보컬 편집, 음원 밸런스 정리</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ALBUM RECORDING -->
+<section>
+  <div class="section-header fi">
+    <span class="section-num">04</span>
+    <h2 class="section-title">앨범 <em>녹음 참여</em></h2>
+  </div>
+
+  <div class="albums-grid">
+    <div class="album-item fi">
+      <div class="album-artist">BTS</div>
+      <div class="album-title">Map of the Soul : 7</div>
+      <div class="album-tracks">Intro : Persona, Jamais Vu</div>
+      <span class="album-role-tag">기타 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">BTS</div>
+      <div class="album-title">Map of the Soul : 7 The Journey</div>
+      <div class="album-tracks">Make It Right, Dionysus, Stay Gold</div>
+      <span class="album-role-tag">랩 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">BTS</div>
+      <div class="album-title">BE</div>
+      <div class="album-tracks">Life Goes On, Telepathy</div>
+      <span class="album-role-tag">기타 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">BTS</div>
+      <div class="album-title">Make It Right (feat. Lauv) Acoustic Remix</div>
+      <span class="album-role-tag">기타 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">RM</div>
+      <div class="album-title">Mixtape &lt;MONO&gt;</div>
+      <div class="album-tracks">Badbye, Forever Rain</div>
+      <span class="album-role-tag">기타 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">V</div>
+      <div class="album-title">이태원클라쓰 OST</div>
+      <div class="album-tracks">Sweet Night</div>
+      <span class="album-role-tag">기타 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">Tomorrow X Together</div>
+      <div class="album-title">The Dream Chapter : STAR</div>
+      <div class="album-tracks">Blue Orangeade, Our Summer, Cat &amp; Dog, Nap of a Star</div>
+      <span class="album-role-tag">보컬 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">Tomorrow X Together</div>
+      <div class="album-title">The Dream Chapter : MAGIC</div>
+      <div class="album-tracks">Roller Coaster, Can't We Just Leave the Monster Alive?, Poppin' Star, Angel Or Devil</div>
+      <span class="album-role-tag">보컬 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">Tomorrow X Together</div>
+      <div class="album-title">MAGIC HOUR</div>
+      <div class="album-tracks">Run Away</div>
+      <span class="album-role-tag">보컬 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">Tomorrow X Together</div>
+      <div class="album-title">Digital Single</div>
+      <div class="album-tracks">;(Sweat)</div>
+      <span class="album-role-tag">보컬 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">Tomorrow X Together</div>
+      <div class="album-title">The Dream Chapter : Eternity</div>
+      <div class="album-tracks">Drama, Maze in the Mirror, Puma, Fairy of Shampoo, Eternally</div>
+      <span class="album-role-tag">보컬 · 기타 · 브라스 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">Tomorrow X Together</div>
+      <div class="album-title">Fight or Escape : FREEZE</div>
+      <div class="album-tracks">Anti-Romantic, Magic, 소악행, No Rules, Dear Sputnik, 1X0 Lovesong</div>
+      <span class="album-role-tag">보컬 · 기타 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">Tomorrow X Together</div>
+      <div class="album-title">Minisode1 : Blue Hour</div>
+      <div class="album-tracks">We Lost The Summer</div>
+      <span class="album-role-tag">기타 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">Tomorrow X Together</div>
+      <div class="album-title">Still Dreaming</div>
+      <div class="album-tracks">Intro : Dreaming</div>
+      <span class="album-role-tag">기타 녹음</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">ENHYPEN</div>
+      <div class="album-title">Border : Day One</div>
+      <div class="album-tracks">전곡 보컬 녹음 및 편집</div>
+      <span class="album-role-tag">보컬 녹음 · 편집</span>
+    </div>
+    <div class="album-item fi">
+      <div class="album-artist">멜로망스 · 데이브레이크 · 노리플라이 · 소란</div>
+      <div class="album-title">그 외 참여 앨범</div>
+      <div class="album-tracks">Moonlight / With / Beautiful / Cake, Polar</div>
+      <span class="album-role-tag">녹음 참여</span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CREDENTIALS -->
+<section>
+  <div class="section-header fi">
+    <span class="section-num">05</span>
+    <h2 class="section-title">학력 &amp; <em>자격</em></h2>
+  </div>
+
+  <div class="creds-grid">
+    <div class="cred-block fi">
+      <h3>Education</h3>
+      <div class="cred-row">
+        <div>
+          <div class="cred-name">서울문화예술대학교</div>
+          <div class="cred-sub">실용음악학 학사</div>
+        </div>
+        <div class="cred-right">2014 — 2022<br><span class="badge">졸업</span></div>
+      </div>
+      <div class="cred-row">
+        <div>
+          <div class="cred-name">동아방송예술대학교</div>
+          <div class="cred-sub">음향제작과</div>
+        </div>
+        <div class="cred-right">2015 — 2017<br><span class="badge">수료</span></div>
+      </div>
+    </div>
+
+    <div class="cred-block fi">
+      <h3>Certifications</h3>
+      <div class="cred-row">
+        <div>
+          <div class="cred-name">ITT 비즈니스 통역 1급</div>
+          <div class="cred-sub">국제통번역협회</div>
+        </div>
+        <div class="cred-right">2026.02<br><span class="badge">취득</span></div>
+      </div>
+      <div class="cred-row">
+        <div>
+          <div class="cred-name">GITA 영어통역 1급</div>
+          <div class="cred-sub">국제통번역협회</div>
+        </div>
+        <div class="cred-right">2026.02<br><span class="badge">취득</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">김지연</div>
+  <div class="footer-contact">
+    <div><a href="mailto:yeriiun@naver.com">yeriiun@naver.com</a></div>
+    <div>010-9716-4867</div>
+    <div>서울 강남구 압구정로151</div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('on');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
